@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 19th Birthday Chhavi!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-bg: linear-gradient(135deg, #ffd3e0 0%, #f9c5d1 50%, #fbc2eb 100%);
+            --card-bg: rgba(255, 255, 255, 0.65);
+            --text-main: #4a4a4a;
+            --accent: #ff6b81;
+        }
+
+        body {
+            background: var(--primary-bg);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        /* Glassmorphism utility */
+        .glass {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header / Greeting */
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1.5s ease-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 4rem;
+            color: #ff4757;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8), 0 0 20px rgba(255, 71, 87, 0.4);
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ff6b81;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Main Content Container */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            z-index: 10;
+        }
+
+        /* Message Section */
+        .message-section {
+            padding: 2.5rem;
+            text-align: center;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .message-section::before, .message-section::after {
+            content: '✨';
+            position: absolute;
+            font-size: 1.5rem;
+        }
+        .message-section::before { top: 20px; left: 20px; }
+        .message-section::after { bottom: 20px; right: 20px; }
+
+        /* Timer Section */
+        .timer-section {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .timer-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.8rem;
+            color: #ff4757;
+            margin-bottom: 1rem;
+        }
+
+        .counter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 1rem;
+            border-radius: 12px;
+            min-width: 100px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .time-box label {
+            font-size: 0.85rem;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Media Section (Photo & Playlist) */
+        .media-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .photo-section, .playlist-section {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .photo-frame {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            border: 6px solid white;
+            transform: rotate(-3deg);
+            transition: transform 0.3s;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b81, #ff4757);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.6);
+        }
+
+        /* Interactive Wish Button */
+        .wish-container {
+            text-align: center;
+            margin-top: 2rem;
+            margin-bottom: 4rem;
+            z-index: 10;
+        }
+
+        .wish-btn {
+            font-size: 1.2rem;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #70a1ff, #5352ed);
+            box-shadow: 0 4px 15px rgba(83, 82, 237, 0.4);
+        }
+
+        /* Canvas for Confetti */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Floating Balloons CSS */
+        .balloons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            font-size: 3rem;
+            animation: floatUp 15s linear infinite;
+            opacity: 0.8;
+        }
+
+        /* Keyframes */
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(-10deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            50% { transform: translateY(-50vh) rotate(10deg); }
+            100% { transform: translateY(-120vh) rotate(-10deg); opacity: 0; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .media-grid { grid-template-columns: 1fr; }
+            .counter { gap: 0.5rem; }
+            .time-box { min-width: 80px; padding: 0.8rem; }
+            .time-box span { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="balloons" id="balloons-container"></div>
+
+    <header>
+        <h1>Happy 19th Birthday!</h1>
+        <div class="subtitle">To my bambi, Chhavi 💖</div>
+    </header>
+
+    <div class="container">
+        
+        <section class="glass message-section">
+            <p>
+                Happiest 19th birthday to my bambi!! It amazes me how someone I met only a year ago has come to occupy such an important place in my life. In such a short span, you’ve become not just a friend but a confidant. Someone whose presence I deeply value and whose character I genuinely admire. 
+            </p>
+            <br>
+            <p>
+                You’ve brought me laughter, clarity, and comfort in ways I didn’t expect, and for that I’m endlessly grateful. Here’s to many more conversations, memories, and moments together. I love you sooooooo much Chhavi.
+            </p>
+        </section>
+
+        <section class="glass timer-section">
+            <h2 class="timer-title">Time Since We Met</h2>
+            <div class="counter">
+                <div class="time-box">
+                    <span id="days">350</span>
+                    <label>Days</label>
+                </div>
+                <div class="time-box">
+                    <span id="hours">22</span>
+                    <label>Hours</label>
+                </div>
+                <div class="time-box">
+                    <span id="mins">00</span>
+                    <label>Minutes</label>
+                </div>
+                <div class="time-box">
+                    <span id="secs">00</span>
+                    <label>Seconds</label>
+                </div>
+            </div>
+        </section>
+
+        <div class="media-grid">
+            
+            <section class="glass photo-section">
+                <div class="photo-frame">
+                    <img src="https://drive.google.com/uc?export=view&id=1-hH14tNM4sV-BidUx1lufaUN_8t8q_IJ" 
+                         alt="A beautiful memory with Chhavi" 
+                         onerror="this.src='https://images.unsplash.com/photo-1516962080544-eac695c93791?auto=format&fit=crop&q=80&w=600'; this.title='(Placeholder: Could not load Drive image, but the memory remains beautiful!)'">
+                </div>
+                <a href="https://drive.google.com/file/d/1-hH14tNM4sV-BidUx1lufaUN_8t8q_IJ/view" target="_blank" class="btn">View Our Photo</a>
+            </section>
+
+            <section class="glass playlist-section">
+                <h3 style="font-family: 'Pacifico'; font-size: 1.5rem; color: #5352ed; margin-bottom: 1rem;">Our Playlist 🎶</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 1rem;">The soundtrack of our endless conversations and unforgettable moments.</p>
+                <a href="https://open.spotify.com/playlist/4W6dhmy6cAvLriZbc7X7Fp?si=cX5F5T5vSPqLXpBR7RJxBg&pi=F4GBTXsNS5CTd" target="_blank" class="btn" style="background: linear-gradient(45deg, #1DB954, #1ed760);">
+                    Listen on Spotify
+                </a>
+            </section>
+            
+        </div>
+
+        <div class="wish-container">
+            <button class="btn wish-btn" onclick="fireConfetti()">Click for Birthday Magic ✨</button>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- 1. Dynamic Timer Logic --- */
+        // Initialize the base offset: 350 days and 22 hours ago from the moment the script runs
+        const startOffsetMS = (350 * 24 * 60 * 60 * 1000) + (22 * 60 * 60 * 1000);
+        // We lock in this absolute start date so it increments genuinely while the page is open
+        const metDate = new Date(Date.now() - startOffsetMS);
+
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - metDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / 1000 / 60) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('days').innerText = days;
+            document.getElementById('hours').innerText = hours;
+            document.getElementById('mins').innerText = mins.toString().padStart(2, '0');
+            document.getElementById('secs').innerText = secs.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateTimer, 1000);
+        updateTimer(); // Initial call
+
+
+        /* --- 2. Floating Balloons Animation --- */
+        const balloonEmojis = ['🎈', '💖', '✨', '🎂', '🥳', '🌸'];
+        const balloonsContainer = document.getElementById('balloons-container');
+        
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.innerText = balloonEmojis[Math.floor(Math.random() * balloonEmojis.length)];
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.animationDuration = (Math.random() * 10 + 10) + 's'; // 10s - 20s
+            balloon.style.fontSize = (Math.random() * 2 + 1.5) + 'rem';
+            
+            balloonsContainer.appendChild(balloon);
+            
+            // Clean up after animation ends
+            setTimeout(() => {
+                balloon.remove();
+            }, 20000);
+        }
+        
+        // Spawn balloons periodically
+        setInterval(createBalloon, 800);
+
+
+        /* --- 3. Interactive Confetti Burst (Canvas) --- */
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        const colors = ['#ff4757', '#ff6b81', '#70a1ff', '#1e90ff', '#f1c40f', '#e84393'];
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.r = Math.random() * 6 + 2;
+                this.dx = Math.random() * 10 - 5;
+                this.dy = Math.random() * -10 - 5;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.tilt = Math.floor(Math.random() * 10) - 10;
+                this.tiltAngleInc = (Math.random() * 0.07) + 0.05;
+                this.tiltAngle = 0;
+            }
+            update() {
+                this.dy += 0.2; // gravity
+                this.x += this.dx;
+                this.y += this.dy;
+                this.tiltAngle += this.tiltAngleInc;
+                this.tilt = Math.sin(this.tiltAngle) * 15;
+                
+                // Draw
+                ctx.beginPath();
+                ctx.lineWidth = this.r;
+                ctx.strokeStyle = this.color;
+                ctx.moveTo(this.x + this.tilt + this.r, this.y);
+                ctx.lineTo(this.x + this.tilt, this.y + this.tilt + this.r);
+                ctx.stroke();
+            }
+        }
+
+        function animateConfetti() {
+            requestAnimationFrame(animateConfetti);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.update();
+                if (p.y > canvas.height) {
+                    particles.splice(index, 1);
+                }
+            });
+        }
+
+        function fireConfetti() {
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2 + 100; // start slightly below center
+            
+            // Generate 150 particles
+            for (let i = 0; i < 150; i++) {
+                particles.push(new Particle(centerX, centerY));
+            }
+        }
+
+        animateConfetti();
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Fire automatically on load for festive feel
+        window.onload = () => {
+            setTimeout(fireConfetti, 500);
+            // Spawn initial batch of balloons
+            for(let i=0; i<10; i++) setTimeout(createBalloon, Math.random()*2000);
+        };
+    </script>
+</body>
+</html>
